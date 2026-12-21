@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title data-t="title">Vladislav Franchuk — Flutter-розробник і реверс-інженер</title>
-    <meta name="description" content="Розробляю застосунки для iOS та Android, досліджую USB-протоколи й запускаю «Змійку» на світлодіодних матрицях." />
+    <title data-t="title">Vladislav Franchuk — Full-Stack &amp; Mobile Engineer</title>
+    <meta name="description" content="Vladislav Franchuk builds React interfaces, Node.js APIs, Flutter apps and AI agents. Explore his work in banking, travel and hardware reverse engineering." />
     <link rel="preload" as="image" href="assets/studio.png" />
     <link rel="icon" href="icon.svg" />
     <link rel="stylesheet" href="style.css" />
     <script src="app.js" defer></script>
+    <script src="cinema.js" defer></script>
   </head>
   <body id="top">
     <div class="opening">
@@ -43,6 +44,13 @@
         <div class="scene">
           <div class="sun"></div>
           <div class="dust"></div>
+          <canvas id="sky" aria-hidden="true"></canvas>
+          <button
+            id="eclipse"
+            data-label="eclipse"
+            aria-pressed="true"
+            hidden
+          ></button>
           <button class="art" data-label="pet">
             <span class="bubble" aria-live="polite"></span>
           </button>
@@ -52,6 +60,9 @@
         <div class="intro">
           <div class="role"><i></i><span data-t="role"></span></div>
           <h1>Vladislav<br />Franchuk<span>.</span></h1>
+          <div class="experience">
+            <strong id="tenure"></strong> <span data-t="experience"></span>
+          </div>
           <p data-t="bio"></p>
           <div class="actions">
             <a class="btn primary" href="#work"
@@ -75,11 +86,17 @@
           >
         </div>
         <a class="scroll" href="#work"><span data-t="scroll"></span><b>↓</b></a>
-        <button id="audio" aria-pressed="false">
-          <i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i
-          ><span data-t="sound"></span><span data-t="off"></span
-          ><span data-t="on"></span>
-        </button>
+        <div class="playback">
+          <button id="motion" data-label="motion" aria-pressed="true" hidden>
+            <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg>
+            <svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" /></svg>
+          </button>
+          <button id="audio" aria-pressed="false">
+            <i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i
+            ><span data-t="sound"></span><span data-t="off"></span
+            ><span data-t="on"></span>
+          </button>
+        </div>
       </div>
     </div>
     <main>
@@ -134,24 +151,80 @@
             >React
           </div>
           <div>
-            <svg viewBox="0 0 24 24">
-              <path fill="#f45131" d="M12 0 24 12 12 24 0 12Z" />
+            <svg viewBox="0 0 24 24" fill="#ff9527">
               <path
-                stroke="white"
-                stroke-width="1.6"
-                fill="none"
-                d="M7 5 17 15M12 10v8"
-              />
-              <g fill="white">
-                <circle cx="12" cy="10" r="2" />
-                <circle cx="17" cy="15" r="2" />
-                <circle cx="12" cy="18" r="2" />
-              </g></svg
-            >Git
+                d="M1 6 12 0l11 6v5l-9-5v4l5 3v5l-5-3v7l-4 2V6l-9 5z"
+              /></svg
+            >TensorFlow
           </div>
         </div>
       </div>
       <section class="wrap block" id="work">
+        <h2 data-t="introTitle"></h2>
+        <div class="specialties">
+          <div>
+            <div class="discipline">
+              <h3>
+                <button aria-controls="detail-0" aria-expanded="true">
+                  <small>01</small><span data-t="front"></span>
+                </button>
+              </h3>
+              <div id="detail-0">
+                <p data-t="frontText"></p>
+                <small>React · JavaScript</small>
+              </div>
+            </div>
+            <div class="discipline">
+              <h3>
+                <button aria-controls="detail-1" aria-expanded="false">
+                  <small>02</small><span data-t="backEnd"></span>
+                </button>
+              </h3>
+              <div id="detail-1" hidden>
+                <p data-t="backText"></p>
+                <small>Node.js · NestJS</small>
+              </div>
+            </div>
+            <div class="discipline">
+              <h3>
+                <button aria-controls="detail-2" aria-expanded="false">
+                  <small>03</small><span data-t="mobile"></span>
+                </button>
+              </h3>
+              <div id="detail-2" hidden>
+                <p data-t="mobileText"></p>
+                <small>Flutter · Dart</small>
+              </div>
+            </div>
+            <div class="discipline">
+              <h3>
+                <button aria-controls="detail-3" aria-expanded="false">
+                  <small>04</small><span data-t="agents"></span>
+                </button>
+              </h3>
+              <div id="detail-3" hidden>
+                <p data-t="agentsText"></p>
+                <small>OpenAI API · TensorFlow</small>
+              </div>
+            </div>
+            <div class="discipline">
+              <h3>
+                <button aria-controls="detail-4" aria-expanded="false">
+                  <small>05</small><span data-t="devices"></span>
+                </button>
+              </h3>
+              <div id="detail-4" hidden>
+                <p data-t="devicesText"></p>
+                <small>USB · BLE · QEMU</small>
+              </div>
+            </div>
+          </div>
+          <div class="sculpture" aria-hidden="true">
+            <canvas id="cloud"></canvas>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block" id="apps">
         <h2 data-t="apps"></h2>
         <div class="grid"></div>
       </section>

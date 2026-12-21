@@ -45,12 +45,54 @@ $("#theme").onclick = () => {
   theme(dark);
   storage.set("theme", dark ? "dark" : "light");
 };
+// First day of commercial development, in local calendar time.
+const careerStart = new Date(2020, 11, 21);
+function experience(now, lang) {
+  const elapsed = Math.max(
+    0,
+    (now.getFullYear() - careerStart.getFullYear()) * 12 +
+      now.getMonth() -
+      careerStart.getMonth() -
+      (now.getDate() < careerStart.getDate() ? 1 : 0),
+  );
+  const years = Math.floor(elapsed / 12),
+    months = elapsed % 12;
+  const format = (value, unit) =>
+    new Intl.NumberFormat(lang, {
+      style: "unit",
+      unit,
+      unitDisplay: "long",
+    }).format(value);
+  return [
+    years && format(years, "year"),
+    (months || !years) && format(months, "month"),
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+function updateExperience() {
+  $("#tenure").textContent = experience(new Date(), root.lang);
+}
+function scheduleMidnight() {
+  const midnight = new Date();
+  midnight.setHours(24, 0, 0, 0);
+  setTimeout(
+    () => {
+      updateExperience();
+      scheduleMidnight();
+    },
+    midnight.getTime() - Date.now() + 100,
+  );
+}
+scheduleMidnight();
+document.addEventListener("visibilitychange", updateExperience);
 let t;
 const localizedControls = [$("#lang"), $(".art"), $("#copy")];
 localizedControls.forEach((button) => (button.disabled = true));
 dictionary().then((locales) => {
   function language(lang) {
     root.lang = lang;
+    updateExperience();
     t = locales[lang];
     bubble.textContent = statusText.textContent = "";
     document
@@ -61,7 +103,7 @@ dictionary().then((locales) => {
       .forEach((el) => el.setAttribute("aria-label", t[el.dataset.label]));
     $("meta[name=description]").content = t.description;
   }
-  language(storage.get("language") === "en" ? "en" : "uk");
+  language(storage.get("language") === "uk" ? "uk" : "en");
   localizedControls.forEach((button) => (button.disabled = false));
   $("#lang").onclick = () => {
     language(root.lang === "en" ? "uk" : "en");

@@ -30,13 +30,13 @@ writeFileSync(
   html
     .replace(
       /<title data-t="title">.*?<\/title>/s,
-      () => '<title data-t="title">' + escape(locales.uk.title) + "</title>",
+      () => '<title data-t="title">' + escape(locales.en.title) + "</title>",
     )
     .replace(
       /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
       () =>
         '<meta name="description" content="' +
-        escape(locales.uk.description) +
+        escape(locales.en.description) +
         '" />',
     ),
 );

@@ -1,17 +1,26 @@
 <h1 align="center"><img src="icon.svg" width="34" alt=""> Vladislav Franchuk</h1>
 
 <p align="center">
-  <strong>Flutter Developer &amp; Reverse Engineer</strong><br>
+  <strong>Full-Stack &amp; Mobile Engineer</strong><br>
   <a href="https://www.linkedin.com/in/vladislav-franchuk-b1186317b/">LinkedIn</a> ·
   <a href="https://github.com/extreamer-lynx/artnet-snake">Art-Net Snake</a> ·
   <a href="https://github.com/extreamer-lynx/ble-aicare-weigth">AiFit BLE</a>
 </p>
 
-![Sunset over a pixel art city, with a developer and a cat at the studio window](docs/portfolio.png)
+![An eclipse and aurora above a pixel art city, seen from a developer’s studio](docs/portfolio.png)
 
-I build mobile apps and reverse engineer the devices on my desk. Sometimes the desk gets a little crowded, so I take over eight stage lighting panels and play Snake.
+I build React interfaces, Node.js services and Flutter apps. I also develop AI agents, experiment with TensorFlow and reverse engineer hardware. My commercial development experience dates back to December 2020.
 
-This is my portfolio in **Ukrainian and English**. The site runs on plain HTML, CSS and JavaScript. It remembers your language and theme between visits. Turn on **Sound** to hear a synth loop generated in the browser with the Web Audio API.
+The portfolio opens in **English** and remembers your choice of English or Ukrainian. It runs on HTML, CSS and JavaScript with no external dependencies.
+
+## Two real-time WebGL scenes
+
+- **At the window** — click the eclipse to reveal the sunset. Move your pointer to shift the aurora, pause the animation or turn on the Web Audio soundtrack.
+- **What I build** — select a discipline to reshape 9,856 particles in 3D. The five forms are generated mathematically and rendered with GLSL shaders.
+
+![Interactive engineering disciplines and a trefoil knot formed from particles](docs/skills.png)
+
+The scenes pause when offscreen and respect reduced motion preferences. The portfolio and lighting demo also work without WebGL.
 
 ## Inside the hardware lab
 
@@ -56,7 +65,8 @@ Commit `locales.json`, `offline-locales.js` and `index.html` together. The gener
 
 - [index.html](index.html) — page structure and contact links
 - [style.css](style.css) — responsive layouts, colors and themes
-- [app.js](app.js) — project cards, language switching and the LED canvas
+- [app.js](app.js) — project cards, language switching, experience counter and LED canvas
+- [cinema.js](cinema.js) — WebGL rendering, geometry and shaders
 - [assets/](assets/) — app screenshots and pixel art
 - [docs/](docs/) — README previews
 
