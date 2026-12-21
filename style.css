@@ -758,6 +758,35 @@ dialog p {
 }
 
 /* Hardware lab */
+#lab .lab-intro {
+  margin-top: 22px;
+  max-width: 76ch;
+  font-size: clamp(17px, 1.45vw, 21px);
+  text-wrap: pretty;
+}
+#lab article h3 + p {
+  color: var(--fg);
+}
+#lab .lights h3 + p {
+  color: #fff;
+}
+#lab article p {
+  text-wrap: pretty;
+}
+#lab article p + p {
+  margin-top: 0.75em;
+}
+#lab h2 {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+@media (min-width: 821px) {
+  .lights .console {
+    position: sticky;
+    align-self: start;
+    top: clamp(24px, calc(50svh - 18vw), 180px);
+  }
+}
 #lab {
   border-top: 1px solid var(--line);
 }

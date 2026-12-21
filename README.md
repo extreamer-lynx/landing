@@ -24,16 +24,18 @@ The portfolio opens in **English** and remembers your choice of English or Ukrai
 
 The scenes pause when offscreen and respect reduced motion preferences. The portfolio and lighting demo also work without WebGL.
 
-## Inside the hardware lab
+## Reverse engineering lab
+
+When the documentation runs out, I study how a device communicates with its companion software. These projects range from exploring audio hardware in QEMU to building a standalone BLE client.
 
 | Project | What I worked on |
 | --- | --- |
-| Allen &amp; Heath · Quad Cortex | Explored how audio software behaves on emulated hardware in QEMU. |
-| Quad Cortex USB | Studied how the guitar processor communicates with a computer over USB. |
-| Dark Project | Investigated the USB commands that control the keyboard’s RGB backlight. |
-| [AiFit BLE](https://github.com/extreamer-lynx/ble-aicare-weigth) | Built a direct Bluetooth connection to RZTK scales to read live weight, body composition and measurement history. |
-| [Art-Net Snake](https://github.com/extreamer-lynx/artnet-snake) | Wrote a Python game that treats eight RGB matrices as one playing field. |
-| The Dumb Button | Built a two-button lighting cue that points the audience toward the merch stand. |
+| [AiFit BLE](https://github.com/extreamer-lynx/ble-aicare-weigth) | Reverse engineered AiCare and built a BLE client that reads RZTK measurements and history without the vendor’s app or cloud service. |
+| Dark Project | Identified the USB commands behind the keyboard’s RGB lighting controls. |
+| Quad Cortex USB | Analyzed request and response patterns between a computer and a guitar processor. |
+| Allen &amp; Heath · Quad Cortex | Explored which parts of the audio software depend on the original hardware through QEMU emulation. |
+| [Art-Net Snake](https://github.com/extreamer-lynx/artnet-snake) | Mapped Python game frames to DMX channels across eight panels, accounting for orientation and RGB channel order. |
+| The Dumb Button | Coordinated moving LED arrows and a Vizi Hex Wash to point a concert audience toward the merch stand. |
 
 ![Hardware lab showing Snake moving across eight simulated LED panels](docs/lab.png)
 
