@@ -18,7 +18,7 @@ The portfolio opens in **English** and remembers your choice of English or Ukrai
 ## Two real-time WebGL scenes
 
 - **At the window** — move your pointer to shift the aurora, pause the animation or turn on the Web Audio soundtrack.
-- **What I build** — select a discipline to see a project example and reshape 9,856 particles in 3D. The five forms are generated mathematically and rendered with GLSL shaders.
+- **What I build** — scroll forward or backward through five disciplines, or select one directly. Each step pairs a project example with a new shape made of 9,856 particles. The five forms are generated mathematically and rendered with GLSL shaders.
 
 ![Interactive engineering disciplines and a trefoil knot formed from particles](docs/skills.png)
 
@@ -41,7 +41,9 @@ The scenes pause when offscreen and respect reduced motion preferences. The port
 
 ## Mobile apps
 
-Open a project card to see screenshots and my role on the team. **Re:start** covers banking, card management and identity verification. **OK Trip AI** features a map-based itinerary planner and multilingual audio guides. **Alongside** and **CSS Coin** round out the collection.
+I contributed to [SILbar](https://apps.apple.com/ua/app/silbar/id6499045679), a BBWertmetall app for exchanging silver granules for goods. It’s in production on the App Store.
+
+Open the other project cards to see screenshots and my role on the team. **Re:start** covers banking, card management and identity verification. **OK Trip AI** features a map-based itinerary planner and multilingual audio guides. **Alongside** and **CSS Coin** round out the collection.
 
 ## Run locally
 

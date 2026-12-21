@@ -71,7 +71,11 @@
     "example1": "My full-stack work includes Trustbridge and Alongside. Having worked on both sides of an API, I can coordinate a change to a service with the screens that depend on it.",
     "example2": "For OK Trip AI, I moved heavy calculations off the UI thread so the map stayed responsive. For Re:start, I integrated identity checks and added check scanning for remote deposits.",
     "example3": "For OK Trip AI, I connected the OpenAI API to the localization workflow to translate app strings in ARB files. I’m also experimenting with TensorFlow to learn how to train and evaluate models.",
-    "example4": "After studying the AiCare library, I built a BLE client that reads live weight, body composition and measurement history from RZTK scales. It works without the vendor’s app or cloud service."
+    "example4": "After studying the AiCare library, I built a BLE client that reads live weight, body composition and measurement history from RZTK scales. It works without the vendor’s app or cloud service.",
+    "skipApps": "Jump to apps",
+    "production": "In production",
+    "silbar": "I helped develop SILbar for BBWertmetall. The app lets buyers and sellers exchange silver granules for goods using their BB Wertmetall accounts.",
+    "storeLink": "View on the App Store ↗"
   },
   "uk": {
     "projects": "Проєкти",
@@ -145,6 +149,10 @@
     "example1": "У Trustbridge та Alongside я працював над обома частинами продукту. Цей досвід допомагає мені узгодити зміни в сервісі з оновленням усіх екранів, які залежать від його даних.",
     "example2": "В OK Trip AI виніс складні обчислення з основного потоку, щоб карта реагувала на дотики без затримок. У Re:start інтегрував перевірку особи та сканування чеків для дистанційного зарахування коштів.",
     "example3": "В OK Trip AI підключив OpenAI API до процесу локалізації для перекладу текстів у файлах ARB. Також експериментую з TensorFlow і вчуся тренувати моделі та оцінювати результати.",
-    "example4": "Вивчивши бібліотеку AiCare, написав BLE-клієнт для ваг RZTK. Він зчитує вагу в реальному часі, показники складу тіла та історію вимірювань без фірмового застосунку й хмарного сервісу."
+    "example4": "Вивчивши бібліотеку AiCare, написав BLE-клієнт для ваг RZTK. Він зчитує вагу в реальному часі, показники складу тіла та історію вимірювань без фірмового застосунку й хмарного сервісу.",
+    "skipApps": "До застосунків",
+    "production": "У продакшені",
+    "silbar": "Брав участь у розробці SILbar для BBWertmetall. Застосунок дає змогу покупцям і продавцям обмінювати гранульоване срібло на товари через рахунки в BB Wertmetall.",
+    "storeLink": "Переглянути в App Store ↗"
   }
 }

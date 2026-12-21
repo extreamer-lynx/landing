@@ -1159,3 +1159,248 @@ canvas {
     margin-top: 5px;
   }
 }
+
+/* Native scroll track. The spacer sets the distance between stops. */
+#work::after {
+  content: "";
+  display: block;
+  height: calc(var(--steps, 0) * clamp(280px, 58svh, 650px));
+}
+.work-stage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  padding: clamp(20px, 5svh, 64px) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.work-head,
+.work-meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.work-head a {
+  color: var(--muted);
+  font-size: 15px;
+  white-space: nowrap;
+  padding: 10px 0;
+}
+.work-head a:hover {
+  color: var(--blue);
+}
+.work-meter {
+  margin-top: clamp(18px, 4svh, 54px);
+  color: var(--muted);
+  font:
+    13px Menlo,
+    monospace;
+}
+#current-step {
+  color: var(--blue);
+}
+.work-meter div {
+  flex: 1;
+  background: var(--line);
+  height: 2px;
+}
+.work-meter i {
+  display: block;
+  background: var(--blue);
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+/* Reserve the tallest translation so switching examples never moves the track. */
+.examples {
+  display: grid;
+  align-items: center;
+}
+.examples > div {
+  grid-area: 1 / 1;
+}
+.examples > div[hidden] {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+}
+:root:not(.paused) .examples > div:not([hidden]) {
+  animation: reveal 0.32s ease-out;
+}
+@keyframes reveal {
+  from {
+    opacity: 0.25;
+    translate: 0 6px;
+  }
+}
+#work .sculpture {
+  max-height: 54svh;
+}
+@media (max-width: 1050px) {
+  .work-stage {
+    padding: 20px 0;
+  }
+  #work .specialties {
+    margin-top: 18px;
+    row-gap: 18px;
+  }
+  #work .sculpture {
+    max-height: 36svh;
+  }
+  .discipline button {
+    padding: clamp(8px, 1.7svh, 16px) 0;
+    line-height: 1.25;
+  }
+  .work-meter {
+    margin-top: 18px;
+  }
+  .examples small {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .work-head h2 {
+    font-size: clamp(23px, 6.9vw, 34px);
+  }
+  .work-head a {
+    font-size: 12px;
+  }
+  .work-head {
+    gap: 6px;
+  }
+  .choices {
+    gap: 0 14px;
+  }
+  .discipline button {
+    padding: 7px 0;
+    font-size: 15px;
+  }
+  #work .specialties {
+    row-gap: 8px;
+    margin-top: 10px;
+  }
+  #work .sculpture {
+    width: min(100%, 28svh);
+    max-height: none;
+  }
+  .examples p {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .examples p + p {
+    margin-top: 0.65em;
+  }
+  .examples small {
+    font-size: 12px;
+  }
+  .work-stage {
+    padding: 14px 0;
+  }
+}
+@media (max-height: 700px) {
+  #work .specialties {
+    margin-top: 10px;
+  }
+  .work-stage {
+    padding: 10px 0;
+  }
+  #work .sculpture {
+    max-height: 30svh;
+  }
+  .discipline button {
+    padding: 6px 0;
+  }
+  .work-meter {
+    margin-top: 12px;
+  }
+  .examples p {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 650px) and (max-height: 650px) {
+  #work .sculpture {
+    width: 19svh;
+  }
+  .examples p {
+    font-size: 14px;
+    line-height: 1.36;
+  }
+  .work-head a {
+    padding: 4px 0;
+  }
+  .discipline button {
+    padding: 4px 0;
+  }
+}
+.silbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: radial-gradient(ellipse at 82% 80%, #849dc434, transparent 51%),
+    var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin-top: 36px;
+  padding: clamp(22px, 3vw, 44px);
+  gap: 26px;
+  transition: border-color 0.25s;
+}
+.silbar:hover {
+  border-color: var(--blue);
+  color: var(--fg);
+}
+.silbar svg {
+  width: 34%;
+  height: auto;
+  max-width: 380px;
+}
+.silbar small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    13px Menlo,
+    monospace;
+  color: var(--muted);
+}
+.silbar small:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #30bf90;
+  box-shadow: 0 0 0 4px #30bf9020;
+}
+.silbar h3 {
+  font-size: clamp(32px, 3.4vw, 49px);
+  line-height: 1.1;
+  margin: 20px 0 12px;
+  letter-spacing: -0.05em;
+}
+.silbar p {
+  max-width: 610px;
+}
+.silbar span {
+  display: inline-block;
+  margin-top: 20px;
+  font-weight: 600;
+  color: var(--blue);
+}
+@media (max-width: 650px) {
+  .silbar {
+    flex-direction: column-reverse;
+    align-items: start;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .silbar svg {
+    width: 70%;
+    align-self: center;
+  }
+  .silbar p {
+    font-size: 16px;
+  }
+}

@@ -155,80 +155,129 @@
           </div>
         </div>
       </div>
-      <section class="wrap block" id="work">
-        <h2 data-t="introTitle"></h2>
-        <div class="specialties">
-          <div class="choices">
-            <div class="discipline">
-              <h3>
-                <button aria-controls="detail-0" aria-expanded="true">
-                  <small>01</small><span data-t="front"></span>
-                </button>
-              </h3>
+      <section id="work" class="wrap">
+        <div class="work-stage">
+          <div class="work-head">
+            <h2 data-t="introTitle"></h2>
+            <a href="#apps"><span data-t="skipApps"></span> ↓</a>
+          </div>
+          <div class="specialties">
+            <div class="choices">
+              <div class="discipline">
+                <h3>
+                  <button aria-controls="detail-0" aria-expanded="true">
+                    <small>01</small><span data-t="front"></span>
+                  </button>
+                </h3>
+              </div>
+              <div class="discipline">
+                <h3>
+                  <button aria-controls="detail-1" aria-expanded="false">
+                    <small>02</small><span data-t="backEnd"></span>
+                  </button>
+                </h3>
+              </div>
+              <div class="discipline">
+                <h3>
+                  <button aria-controls="detail-2" aria-expanded="false">
+                    <small>03</small><span data-t="mobile"></span>
+                  </button>
+                </h3>
+              </div>
+              <div class="discipline">
+                <h3>
+                  <button aria-controls="detail-3" aria-expanded="false">
+                    <small>04</small><span data-t="agents"></span>
+                  </button>
+                </h3>
+              </div>
+              <div class="discipline">
+                <h3>
+                  <button aria-controls="detail-4" aria-expanded="false">
+                    <small>05</small><span data-t="devices"></span>
+                  </button>
+                </h3>
+              </div>
             </div>
-            <div class="discipline">
-              <h3>
-                <button aria-controls="detail-1" aria-expanded="false">
-                  <small>02</small><span data-t="backEnd"></span>
-                </button>
-              </h3>
+            <div class="sculpture" aria-hidden="true">
+              <canvas id="cloud"></canvas>
             </div>
-            <div class="discipline">
-              <h3>
-                <button aria-controls="detail-2" aria-expanded="false">
-                  <small>03</small><span data-t="mobile"></span>
-                </button>
-              </h3>
-            </div>
-            <div class="discipline">
-              <h3>
-                <button aria-controls="detail-3" aria-expanded="false">
-                  <small>04</small><span data-t="agents"></span>
-                </button>
-              </h3>
-            </div>
-            <div class="discipline">
-              <h3>
-                <button aria-controls="detail-4" aria-expanded="false">
-                  <small>05</small><span data-t="devices"></span>
-                </button>
-              </h3>
+            <div class="examples" aria-live="polite">
+              <div id="detail-0">
+                <p data-t="frontText"></p>
+                <p data-t="example0"></p>
+                <small>React · JavaScript</small>
+              </div>
+              <div id="detail-1" hidden>
+                <p data-t="backText"></p>
+                <p data-t="example1"></p>
+                <small>Node.js · NestJS</small>
+              </div>
+              <div id="detail-2" hidden>
+                <p data-t="mobileText"></p>
+                <p data-t="example2"></p>
+                <small>Flutter · Dart</small>
+              </div>
+              <div id="detail-3" hidden>
+                <p data-t="agentsText"></p>
+                <p data-t="example3"></p>
+                <small>OpenAI API · TensorFlow</small>
+              </div>
+              <div id="detail-4" hidden>
+                <p data-t="devicesText"></p>
+                <p data-t="example4"></p>
+                <small>USB · BLE · QEMU</small>
+              </div>
             </div>
           </div>
-          <div class="sculpture" aria-hidden="true">
-            <canvas id="cloud"></canvas>
-          </div>
-          <div class="examples" aria-live="polite">
-            <div id="detail-0">
-              <p data-t="frontText"></p>
-              <p data-t="example0"></p>
-              <small>React · JavaScript</small>
-            </div>
-            <div id="detail-1" hidden>
-              <p data-t="backText"></p>
-              <p data-t="example1"></p>
-              <small>Node.js · NestJS</small>
-            </div>
-            <div id="detail-2" hidden>
-              <p data-t="mobileText"></p>
-              <p data-t="example2"></p>
-              <small>Flutter · Dart</small>
-            </div>
-            <div id="detail-3" hidden>
-              <p data-t="agentsText"></p>
-              <p data-t="example3"></p>
-              <small>OpenAI API · TensorFlow</small>
-            </div>
-            <div id="detail-4" hidden>
-              <p data-t="devicesText"></p>
-              <p data-t="example4"></p>
-              <small>USB · BLE · QEMU</small>
-            </div>
+          <div class="work-meter" aria-hidden="true">
+            <span id="current-step">01</span>
+            <div><i></i></div>
+            <span id="total-steps">05</span>
           </div>
         </div>
       </section>
       <section class="wrap block" id="apps">
         <h2 data-t="apps"></h2>
+        <a
+          class="silbar"
+          href="https://apps.apple.com/ua/app/silbar/id6499045679"
+        >
+          <div>
+            <small data-t="production"></small>
+            <h3>SILbar</h3>
+            <p data-t="silbar"></p>
+            <span data-t="storeLink"></span>
+          </div>
+          <svg viewBox="0 0 320 180" aria-hidden="true">
+            <defs>
+              <radialGradient id="silver" cx=".31" cy=".24" r=".8">
+                <stop stop-color="#fff" />
+                <stop offset=".18" stop-color="#d2deeb" />
+                <stop offset=".54" stop-color="#7384a0" />
+                <stop offset=".66" stop-color="#485471" />
+                <stop offset=".86" stop-color="#abb7d0" />
+                <stop offset="1" stop-color="#485675" />
+              </radialGradient>
+            </defs>
+            <g fill="url(#silver)">
+              <circle cx="54" cy="53" r="9" />
+              <circle cx="284" cy="33" r="6" />
+              <circle cx="107" cy="126" r="35" />
+              <circle cx="231" cy="49" r="23" />
+              <circle cx="172" cy="84" r="62" />
+              <circle cx="74" cy="98" r="17" />
+              <circle cx="246" cy="117" r="31" />
+              <circle cx="131" cy="145" r="19" />
+              <circle cx="204" cy="134" r="26" />
+              <circle cx="269" cy="144" r="12" />
+              <circle cx="157" cy="157" r="9" />
+              <circle cx="99" cy="43" r="12" />
+              <circle cx="290" cy="90" r="9" />
+              <circle cx="41" cy="133" r="5" />
+            </g>
+          </svg>
+        </a>
         <div class="grid"></div>
       </section>
       <section class="wrap block" id="lab">

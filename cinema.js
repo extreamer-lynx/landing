@@ -299,18 +299,66 @@
   reduced.addEventListener("change", () => setMotion(!reduced.matches));
   document.addEventListener("visibilitychange", refresh);
   document.querySelector("#theme").addEventListener("click", refresh);
-  buttons.forEach(
-    (button, i) =>
-      (button.onclick = () => {
-        shape = i;
-        buttons.forEach((item, j) => {
-          item.setAttribute("aria-expanded", i === j);
-          document.getElementById(item.getAttribute("aria-controls")).hidden =
-            i !== j;
-        });
-        refresh();
-      }),
+  // The sticky stage stays in normal document flow. Wheel, keyboard and touch
+  // all use the same scroll position, including when returning from below.
+  const work = document.querySelector("#work");
+  const stage = work.querySelector(".work-stage");
+  const meter = work.querySelector(".work-meter i");
+  const panels = buttons.map((button) =>
+    document.getElementById(button.getAttribute("aria-controls")),
   );
+  const number = (value) => String(value).padStart(2, "0");
+  const lastStep = buttons.length - 1;
+  work.querySelector("#total-steps").textContent = number(buttons.length);
+  work.style.setProperty("--steps", lastStep);
+  function selectStep(index) {
+    if (shape === index) return;
+    shape = index;
+    buttons.forEach((item, j) => {
+      item.setAttribute("aria-expanded", index === j);
+      panels[j].hidden = index !== j;
+    });
+    work.querySelector("#current-step").textContent = number(index + 1);
+    refresh();
+  }
+  let travel = 0,
+    overhang = 0,
+    scrollFrame = 0;
+  function followScroll() {
+    scrollFrame = 0;
+    const offset = -work.getBoundingClientRect().top - overhang;
+    const progress = Math.max(0, Math.min(1, offset / travel));
+    selectStep(Math.round(progress * lastStep));
+    meter.style.transform = "scaleX(" + progress + ")";
+  }
+  function measureWork() {
+    // Allow tall copy to scroll into view before pinning on short screens.
+    overhang = Math.max(0, stage.offsetHeight - window.innerHeight);
+    stage.style.top = -overhang + "px";
+    travel = Math.max(1, work.clientHeight - stage.offsetHeight);
+    followScroll();
+  }
+  function queueScroll() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(followScroll);
+  }
+  buttons.forEach((button, i) => {
+    button.onclick = () => {
+      const top = window.scrollY + work.getBoundingClientRect().top;
+      // Move directly to this stop so a click never flashes intermediate panels.
+      window.scrollTo({
+        top: top + overhang + (travel * i) / lastStep,
+        behavior: "instant",
+      });
+      followScroll();
+    };
+  });
+  const layout = new ResizeObserver(measureWork);
+  layout.observe(work);
+  layout.observe(stage);
+  window.addEventListener("resize", measureWork);
+  window.addEventListener("scroll", queueScroll, { passive: true });
+  window.addEventListener("pageshow", measureWork);
+  measureWork();
   for (const id of ["sky", "cloud"]) {
     const canvas = document.getElementById(id);
     let scene;
