@@ -125,10 +125,10 @@ const projects = [
     ["Dora-1.png", "Dora-2.jpg"],
     ["doraCard", "doraLogin"],
   ],
-  ["Re:start", "project0", "#789cff", pair("Re-start")],
-  ["OK Trip AI", "project1", "#8784ec", pair("OK-Trip-AI")],
-  ["Alongside", "project2", "#ffab7c", pair("Alongside-world")],
-  ["CSS Coin", "project3", "#16d6aa", pair("CSS-Coin")],
+  ["Re:start", "restart", "#789cff", pair("Re-start")],
+  ["OK Trip AI", "trip", "#8784ec", pair("OK-Trip-AI")],
+  ["Alongside", "alongside", "#ffab7c", pair("Alongside-world")],
+  ["CSS Coin", "cssCoin", "#16d6aa", pair("CSS-Coin")],
 ];
 function bindGallery(button, title, key, files, labels = []) {
   button.disabled = true;
@@ -160,7 +160,7 @@ projects.forEach(([title, key, color, files, labels]) => {
     .map((file) => `<img loading="lazy" src="assets/${file}" alt="">`)
     .join("");
   button.style.setProperty("--tint", color);
-  button.innerHTML = `<span class="cover" aria-hidden="true">${images}</span><span class="caption">${title}</span>`;
+  button.innerHTML = `<span class="cover" aria-hidden="true">${images}</span><span class="caption">${title}</span><span class="summary" data-t="${key}Summary"></span>`;
   bindGallery(button, title, key, files, labels);
   $(".grid").append(button);
 });

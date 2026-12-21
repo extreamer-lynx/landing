@@ -41,11 +41,15 @@ The scenes pause when offscreen and respect reduced motion preferences. The port
 
 ## Selected projects
 
-I contributed to [SILbar](https://apps.apple.com/ua/app/silbar/id6499045679), a BBWertmetall app for exchanging silver granules for goods. Its gallery uses four screenshots from the App Store.
+**[SILbar](https://apps.apple.com/ua/app/silbar/id6499045679) and CSS Coin** went from a blank Flutter codebase to two releases in two months. I helped separate shared functionality from each product’s specific features.
 
-I worked on **Dora** as a mobile developer and occasionally helped the backend team. **Re:start** covers banking, card management and identity verification. **OK Trip AI** features a map-based itinerary planner and multilingual audio guides. **Alongside** and **CSS Coin** round out the collection.
+**Re:start and Dora** brought different challenges to mobile banking. I adapted onboarding for multiple KYC providers, integrated mobile check deposits and worked on redesigns that put frequently used features within easy reach. At Dora I also occasionally helped the backend team.
 
-**StageOps Rental** is my personal web dashboard for equipment rentals, project requests and invoice templates.
+**OK Trip AI** paired a Google Maps route planner with multilingual audio guides. I moved heavy calculations into Dart isolates and integrated a text-to-speech API.
+
+**Alongside** is a healthcare app. I moved control of its color palette to the backend and implemented dynamic updates across the mobile interface.
+
+**StageOps Rental** is my personal dashboard for stage equipment rentals. Its invoice editor groups line items by category and previews the bill before the template is saved.
 
 ## Run locally
 
