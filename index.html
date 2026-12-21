@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vladislav Franchuk — Flutter Developer &amp; Reverse Engineer</title>
+<meta name="description" content="Vladislav Franchuk — Flutter, реверс-інженерія та експерименти з Art-Net. QEMU, Allen &amp; Heath, Quad Cortex, Dark Project, RZTK.">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<header><div class="wrap row">
+<a class="logo" href="#top"><img src="icon.svg" width="36" alt="">vlad<span>.dev</span></a>
+<nav><a href="#work" data-en="Projects">Проєкти</a><a href="#lab" data-en="Lab">Лабораторія</a><a href="#about" data-en="About me">Про мене</a><a href="#contact" data-en="Contact">Контакти</a></nav>
+<div class="controls"><button id="lang" aria-label="Українська / English">UA <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+<button id="theme" aria-label="Темна тема" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10A7 7 0 0 0 21 13Z"/></svg></button>
+<button id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</div></header>
+<main>
+<section class="hero wrap">
+<div class="intro">
+<div class="role"><b>&gt;_</b> Flutter Developer &amp; Reverse Engineer</div>
+<h1>Vladislav<br>Franchuk<span>.</span></h1>
+<p data-en="I build iOS and Android apps, reverse engineer USB protocols and turn LED panels into a giant game of Snake.">Розробляю застосунки для iOS та Android, досліджую USB-протоколи й запускаю «Змійку» на світлодіодних матрицях.</p>
+<div class="actions"><a class="btn primary" href="#work"><span data-en="View projects">Мої проєкти</span><svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+<a class="btn" href="#contact"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span data-en="Get in touch">Зв’язатися</span></a></div>
+</div>
+<button class="art" aria-label="Погладити кота"><img src="assets/desk.png" alt="" width="1408" height="1120"><span class="bubble" aria-live="polite" data-en="Hi!">Привіт!</span></button>
+</section>
+<div class="stack"><div class="wrap">
+<div><svg viewBox="0 0 24 24"><path fill="#4cc8fa" d="M2 12 13 1h7L5.5 15.5z"/><path fill="#159bf1" d="m7 17 6-6h7l-9.5 9.5z"/><path fill="#065594" d="m10.5 13.5 9.5 9.5h-7l-6-6z"/></svg>Flutter</div>
+<div><svg viewBox="0 0 24 24"><path fill="#06b9ec" d="M1 6 7 1h8l7 7v14H8l-7-7z"/><path fill="#0477b8" d="m1 6 16 16H8l-7-7z"/><path fill="#075995" d="M6 5h7l9 10v7h-5L6 11z"/></svg>Dart</div>
+<div><svg viewBox="0 0 24 24"><path fill="#ffa000" d="M2 18 5 1l5 9 3-5 9 13-10 6z"/><path fill="#ff6d00" d="m2 18 11-13 3 6z"/><path fill="#ffca28" d="M2 18 19 3l3 15-10 6z"/></svg>Firebase</div>
+<div><svg viewBox="0 0 24 24" fill="#55ac46"><path d="M12 0 22 6v12l-10 6-10-6V6Z"/><path fill="#388538" d="m2 6 10 18 10-6Z"/><path fill="#85c969" d="M12 0 2 6l20 12Z"/></svg>Node.js</div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="#16bce9"><ellipse cx="12" cy="12" rx="11" ry="4.3"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="2" fill="#16bce9"/></svg>React</div>
+<div><svg viewBox="0 0 24 24"><path fill="#f45131" d="M12 0 24 12 12 24 0 12Z"/><path stroke="white" stroke-width="1.6" fill="none" d="M7 5 17 15M12 10v8"/><g fill="white"><circle cx="12" cy="10" r="2"/><circle cx="17" cy="15" r="2"/><circle cx="12" cy="18" r="2"/></g></svg>Git</div>
+</div></div>
+<section class="wrap block" id="work"><h2 data-en="Mobile apps">Мобільні застосунки</h2><div class="grid"></div></section>
+<section class="wrap block" id="lab">
+<h2 data-en="Hardware lab">Лабораторія</h2>
+<div class="experiments">
+<article>
+<small>01 / QEMU</small>
+<h3>Allen &amp; Heath × Quad Cortex</h3>
+<p data-en="I worked on emulating Allen &amp; Heath audio equipment and the Quad Cortex guitar processor in QEMU. My goal was to see how their software behaves outside the original hardware.">Працював над емуляцією аудіообладнання Allen &amp; Heath і гітарного процесора Quad Cortex у QEMU. Мене цікавило, як їхнє ПЗ поводиться поза оригінальним залізом.</p>
+</article>
+<article>
+<small>02 / USB</small>
+<h3>Quad Cortex</h3>
+<p data-en="I approached the Quad Cortex from the computer side, too. I studied the USB traffic between the two devices to work out how the protocol is structured.">До Quad Cortex підійшов і з боку комп’ютера. Досліджував обмін даними через USB, щоб з’ясувати, як влаштований протокол зв’язку з процесором.</p>
+</article>
+<article>
+<small>03 / USB + RGB</small>
+<h3>Dark Project</h3>
+<p data-en="How do you change the color of a key from your own code? I reverse engineered the Dark Project keyboard’s USB protocol to identify the commands that control its backlight.">Як змінити колір клавіші з власної програми? Розібрав USB-протокол клавіатури Dark Project, щоб з’ясувати, які команди керують підсвіткою.</p>
+</article>
+<article>
+<small>04 / AiCare</small>
+<h3 data-en="RZTK smart scales">Розумні ваги RZTK</h3>
+<p data-en="I reverse engineered the AiCare library and built my own Bluetooth Low Energy client for RZTK scales. It reads weight in real time, decodes body composition data and retrieves past measurements without the official app or cloud services.">Розібрав бібліотеку AiCare і реалізував прямий зв’язок із вагами RZTK через Bluetooth Low Energy. Тепер можу отримувати вагу в реальному часі, зчитувати показники складу тіла й історію вимірювань без фірмового застосунку та хмарних сервісів.</p>
+<a href="https://github.com/extreamer-lynx/ble-aicare-weigth">AiFit BLE · GitHub ↗</a>
+</article>
+</div>
+<article class="lights">
+<div>
+<small>05 / Art-Net</small>
+<h3 data-en="Snake on eight LED panels">Змійка на восьми матрицях</h3>
+<p data-en="I built Snake in Python and turned eight LED panels into a single playing field. As the snake crosses the edge of one panel, it continues on the next. Art-Net carries the lighting data.">Написав «Змійку» на Python і об’єднав вісім світлодіодних матриць в одне ігрове поле. Змійка виходить за край однієї матриці й продовжує рух на сусідній. Дані для світла передаю через Art-Net.</p>
+<a href="https://github.com/extreamer-lynx/artnet-snake">Art-Net Snake · GitHub ↗</a>
+<small>06 / Art-Net</small>
+<h3 data-en="The Dumb Button">Тупа кнопка</h3>
+<p data-en="How do you point people to the merch stand at a show? Press Activate and Art-Net sends moving arrows across the panels while a Vizi Hex Wash lights up the merch. Press Reset to end the cue.">Як показати зі сцени, де шукати мерч? Натискаєш «Активувати», і через Art-Net на матрицях запускаються стрілки, а Vizi Hex Wash підсвічує мерч. «Скинути» завершує світлову сцену.</p>
+</div>
+<div class="console">
+<div class="readout"><span data-en="Browser demo">Демо у браузері</span><span>8 × LED</span></div>
+<canvas width="800" height="400" aria-label="LED Snake"></canvas>
+<div class="merch" aria-hidden="true"><span>Vizi Hex Wash</span><i></i><strong>MERCH</strong></div>
+<div class="panel">
+<button id="run"><span data-en="Play">Старт</span><span data-en="Pause">Пауза</span></button>
+<button id="push" data-en="Activate">Активувати</button>
+<button id="reset" data-en="Reset">Скинути</button>
+</div>
+</div>
+</article>
+</section>
+<section class="wrap block split" id="about"><h2 data-en="About me">Про мене</h2><div>
+<p data-en="I’ve been building mobile apps since 2020. In banking, I worked on identity verification and card management. In travel, I built an itinerary planner and multilingual audio guides.">З 2020 року розробляю мобільні застосунки. У банківських продуктах працював над перевіркою особи й керуванням картками. У туристичному застосунку створив конструктор маршрутів і багатомовні аудіогіди.</p>
+<p data-en="I like working at the boundary between software and hardware. Sometimes it starts with a simple question, like how a keyboard knows which key to light up. That curiosity led me to reverse engineering.">Люблю працювати на стику програм і заліза. Іноді все починається з простого питання. Звідки клавіатура знає, яку клавішу підсвітити? Саме такі питання привели мене до реверс-інженерії.</p>
+<p data-en="I also write native plugins, automate testing and releases, and work on web apps and APIs with React and NestJS.">Також пишу нативні плагіни, автоматизую тестування й релізи, працюю над вебзастосунками та API з React і NestJS.</p></div></section>
+<section id="contact"><div class="wrap block"><h2 data-en="Let’s talk">Обговоримо проєкт?</h2><div class="actions"><a class="email" href="mailto:franchuk02@gmail.com">franchuk02@gmail.com</a><button id="copy" aria-label="Скопіювати пошту"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button><span role="status"></span></div>
+<a href="https://www.linkedin.com/in/vladislav-franchuk-b1186317b/">LinkedIn ↗</a></div></section>
+</main>
+<footer class="wrap row">© Vladislav Franchuk<a href="#top" data-en="Back to top ↑">Нагору ↑</a></footer>
+<dialog aria-labelledby="project-title"><form method="dialog"><button aria-label="Close">×</button></form><h3 id="project-title"></h3><p></p><div class="shots"></div></dialog>
+</body></html>
