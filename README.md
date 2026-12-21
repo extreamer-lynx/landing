@@ -1,13 +1,15 @@
-<h1 align="center"><img src="icon.svg" width="34" alt=""> Vladislav Franchuk</h1>
+<h1 align="center"><img src="icon.svg" width="34" alt=""> xtrmr.dev</h1>
 
 <p align="center">
-  <strong>Full-Stack &amp; Mobile Engineer</strong><br>
+  <strong>Vladislav Franchuk · Full-Stack &amp; Mobile Engineer</strong><br>
   <a href="https://www.linkedin.com/in/vladislav-franchuk-b1186317b/">LinkedIn</a> ·
   <a href="https://github.com/extreamer-lynx/artnet-snake">Art-Net Snake</a> ·
   <a href="https://github.com/extreamer-lynx/ble-aicare-weigth">AiFit BLE</a>
 </p>
 
 ![An eclipse and aurora above a pixel art city, seen from a developer’s studio](docs/portfolio.png)
+
+The name **xtrmr.dev** comes from my GitHub handle, [@extreamer-lynx](https://github.com/extreamer-lynx).
 
 I build React interfaces, Node.js services and Flutter apps. I also develop AI agents, experiment with TensorFlow and reverse engineer hardware. My commercial development experience dates back to December 2020.
 

@@ -1131,3 +1131,13 @@ canvas {
     display: none;
   }
 }
+@media (max-width: 540px) {
+  footer.row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer.row > span a {
+    display: block;
+    margin-top: 5px;
+  }
+}
