@@ -110,36 +110,67 @@ dictionary().then((locales) => {
     storage.set("language", root.lang);
   };
 });
+const pair = (name) => [name + "-1.jpg", name + "-2.jpg"];
 const projects = [
-  ["Re:start", "Re-start", "#789cff"],
-  ["OK Trip AI", "OK-Trip-AI", "#8784ec"],
-  ["Alongside", "Alongside-world", "#ffab7c"],
-  ["CSS Coin", "CSS-Coin", "#16d6aa"],
+  [
+    "SILbar",
+    "silbar",
+    "#b3c9de",
+    ["SILbar-3.jpg", "SILbar-2.jpg", "SILbar-1.jpg", "SILbar-4.jpg"],
+  ],
+  [
+    "Dora",
+    "dora",
+    "#2ecc9d",
+    ["Dora-1.png", "Dora-2.jpg"],
+    ["doraCard", "doraLogin"],
+  ],
+  ["Re:start", "project0", "#789cff", pair("Re-start")],
+  ["OK Trip AI", "project1", "#8784ec", pair("OK-Trip-AI")],
+  ["Alongside", "project2", "#ffab7c", pair("Alongside-world")],
+  ["CSS Coin", "project3", "#16d6aa", pair("CSS-Coin")],
 ];
-projects.forEach(([title, file, color], index) => {
-  const button = document.createElement("button");
-  button.className = "card";
+function bindGallery(button, title, key, files, labels = []) {
   button.disabled = true;
   localizedControls.push(button);
-  const images = [1, 2]
-    .map((i) => `<img loading="lazy" src="assets/${file}-${i}.jpg" alt="">`)
-    .join("");
-  button.style.setProperty("--tint", color);
-  button.innerHTML = `<span class="cover" aria-hidden="true">${images}</span><span class="caption">${title}</span>`;
+  button.setAttribute("aria-haspopup", "dialog");
   button.onclick = () => {
+    dialog.dataset.project = key;
     $("#project-title").textContent = title;
-    $("dialog p").textContent = t["project" + index];
-    $(".shots").innerHTML = images;
-    document
-      .querySelectorAll(".shots img")
-      .forEach(
-        (img, i) => (img.alt = title + " · " + t.screen + " " + (i + 1)),
-      );
+    $("dialog p").textContent = t[key];
+    $(".store-link").hidden = key !== "silbar";
+    $(".shots").replaceChildren(
+      ...files.map((file, i) => {
+        const img = new Image();
+        img.src = "assets/" + file;
+        img.alt = t[labels[i]] || title + " · " + t.screen + " " + (i + 1);
+        return img;
+      }),
+    );
     dialog.showModal();
     dialog.scrollTop = 0;
   };
+}
+projects.forEach(([title, key, color, files, labels]) => {
+  const button = document.createElement("button");
+  button.className = "card";
+  button.dataset.project = key;
+  const images = files
+    .slice(0, 2)
+    .map((file) => `<img loading="lazy" src="assets/${file}" alt="">`)
+    .join("");
+  button.style.setProperty("--tint", color);
+  button.innerHTML = `<span class="cover" aria-hidden="true">${images}</span><span class="caption">${title}</span>`;
+  bindGallery(button, title, key, files, labels);
   $(".grid").append(button);
 });
+bindGallery(
+  $(".stageops"),
+  "StageOps Rental",
+  "stageops",
+  ["StageOps.png"],
+  ["dashboardImage"],
+);
 dialog.onclick = (e) => {
   const box = dialog.getBoundingClientRect();
   if (

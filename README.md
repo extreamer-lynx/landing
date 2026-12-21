@@ -39,11 +39,13 @@ The scenes pause when offscreen and respect reduced motion preferences. The port
 
 **Try the lighting cue.** Open **Лабораторія / Lab** and press **Активувати / Activate**. The snake gives way to moving arrows and a simulated Vizi Hex Wash lights up the merch stand. Press **Скинути / Reset** to bring the snake back. The demo runs entirely in the browser and sends no Art-Net traffic.
 
-## Mobile apps
+## Selected projects
 
-I contributed to [SILbar](https://apps.apple.com/ua/app/silbar/id6499045679), a BBWertmetall app for exchanging silver granules for goods. It’s in production on the App Store.
+I contributed to [SILbar](https://apps.apple.com/ua/app/silbar/id6499045679), a BBWertmetall app for exchanging silver granules for goods. Its gallery uses four screenshots from the App Store.
 
-Open the other project cards to see screenshots and my role on the team. **Re:start** covers banking, card management and identity verification. **OK Trip AI** features a map-based itinerary planner and multilingual audio guides. **Alongside** and **CSS Coin** round out the collection.
+I worked on **Dora** as a mobile developer and occasionally helped the backend team. **Re:start** covers banking, card management and identity verification. **OK Trip AI** features a map-based itinerary planner and multilingual audio guides. **Alongside** and **CSS Coin** round out the collection.
+
+**StageOps Rental** is my personal web dashboard for equipment rentals, project requests and invoice templates.
 
 ## Run locally
 
