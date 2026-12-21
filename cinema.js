@@ -1,12 +1,10 @@
 // Two independent WebGL scenes. Neither requires access to the background image.
 (() => {
   const motion = document.querySelector("#motion");
-  const eclipse = document.querySelector("#eclipse");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const buttons = [...document.querySelectorAll(".discipline button")];
   let moving = !reduced.matches,
-    shape = 0,
-    occulted = true;
+    shape = 0;
   const scenes = [];
   const skyVertex = `
  attribute vec2 position;
@@ -18,7 +16,7 @@
   const skyFragment = `
  precision highp float;
  varying vec2 uv;
- uniform float time, eclipse;
+ uniform float time;
  uniform vec2 mouse;
  float hash(vec2 p){
    vec3 p3=fract(vec3(p.xyx)*.1031);
@@ -34,11 +32,9 @@
    return smoothstep(a,a+.003,x)*(1.-smoothstep(b-.003,b,x));
  }
  void main(){
-   // Coordinates in the original panorama keep the corona on the sun at every width.
+   // Coordinates in the original panorama keep the lights inside the window at every width.
    vec2 st=vec2(.42,.05)+uv*vec2(.48,.61);
    vec2 p=(st-vec2(.664,.440))*vec2(2.19858,1.);
-   float radius=length(p);
-   vec2 dir=p/max(radius,.0001);
    float pane=band(st.x,.431,.606)+band(st.x,.616,.756)+band(st.x,.763,.883);
    float horizon=.416-.095*smoothstep(.724,.80,st.x)-.22*smoothstep(.845,.885,st.x);
    float sky=pane*band(st.y,.063,horizon);
@@ -60,20 +56,8 @@
    float trail=exp(-abs(streak.y+streak.x*.395)*680.)*band(streak.x,-.004,.22)*exp(-streak.x*12.);
    glow+=vec3(.74,.9,1.)*trail;
    glow*=sky*(1.-smoothstep(.805,.882,st.x))*(1.-smoothstep(horizon-.065,horizon,st.y));
-   float r=.061;
-   float d=abs(radius-r);
-   vec2 spin=mat2(cos(time*.13),-sin(time*.13),sin(time*.13),cos(time*.13))*dir;
-   float flares=noise(spin*12.+radius*9.)*.55+noise(dir*53.-time*.3)*.45;
-   float corona=exp(-d*37.)*(.22+flares*flares*2.)+exp(-d*130.)*.86;
-   vec3 fire=mix(vec3(1.,.23,.065),vec3(1.,.89,.47),exp(-d*170.));
-   float arc=exp(-abs(p.y+.07*p.x)*360.)*exp(-radius*10.);
-   float edge=1.-smoothstep(r-.002,r+.0008,radius);
-   float bead=exp(-length(p-vec2(.047,-.039))*98.);
-   vec3 light=glow+eclipse*(corona*fire+vec3(1.,.76,.43)*(arc+bead*2.))*pane;
-   float dark=edge*eclipse;
-   float alpha=clamp(max(max(light.r,light.g),light.b),0.,1.);
-   vec3 rgb=mix(light,vec3(.019,.024,.063)+vec3(.22,.048,.09)*exp(-d*160.),dark);
-   gl_FragColor=vec4(min(rgb,vec3(1.)),mix(alpha,1.,dark));
+   float alpha=clamp(max(max(glow.r,glow.g),glow.b),0.,1.);
+   gl_FragColor=vec4(min(glow,vec3(1.)),alpha);
  }`;
   const cloudVertex = `
  precision highp float;
@@ -178,9 +162,10 @@
     gl.useProgram(program);
     const loc = (name) => gl.getUniformLocation(program, name);
     const uniforms = Object.fromEntries(
-      ["mouse", "time", "eclipse", "size", "dark", "blend", "aspect"].map(
-        (name) => [name, loc(name)],
-      ),
+      ["mouse", "time", "size", "dark", "blend", "aspect"].map((name) => [
+        name,
+        loc(name),
+      ]),
     );
     function attribute(name, dim) {
       const id = gl.getAttribLocation(program, name),
@@ -211,8 +196,7 @@
       y = 0,
       px = 0,
       py = 0,
-      t = 0,
-      amount = +occulted;
+      t = 0;
     const area = cloud ? canvas : document.querySelector(".opening");
     area.addEventListener("pointermove", (e) => {
       const box = area.getBoundingClientRect();
@@ -276,10 +260,6 @@
           );
           gl.drawArrays(gl.POINTS, 0, from.length / 3);
         } else {
-          amount = moving
-            ? amount + (+occulted - amount) * Math.min(1, dt * 6)
-            : +occulted;
-          gl.uniform1f(uniforms.eclipse, amount);
           gl.drawArrays(gl.TRIANGLES, 0, 3);
         }
       },
@@ -319,11 +299,6 @@
   reduced.addEventListener("change", () => setMotion(!reduced.matches));
   document.addEventListener("visibilitychange", refresh);
   document.querySelector("#theme").addEventListener("click", refresh);
-  eclipse.onclick = () => {
-    occulted = !occulted;
-    eclipse.setAttribute("aria-pressed", occulted);
-    refresh();
-  };
   buttons.forEach(
     (button, i) =>
       (button.onclick = () => {
@@ -353,15 +328,12 @@
     canvas.addEventListener("webglcontextlost", (event) => {
       event.preventDefault();
       scene.visible = false;
-      if (id === "sky") eclipse.hidden = true;
     });
     canvas.addEventListener("webglcontextrestored", () => {
       const restored = build(canvas, id === "cloud");
       Object.assign(scene, restored, { visible: true });
-      if (id === "sky") eclipse.hidden = false;
       refresh();
     });
-    if (id === "sky") eclipse.hidden = false;
   }
   motion.hidden = !scenes.length;
   setMotion(moving);

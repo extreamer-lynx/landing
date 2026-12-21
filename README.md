@@ -7,7 +7,7 @@
   <a href="https://github.com/extreamer-lynx/ble-aicare-weigth">AiFit BLE</a>
 </p>
 
-![An eclipse and aurora above a pixel art city, seen from a developer’s studio](docs/portfolio.png)
+![Sunset and aurora above a pixel art city, seen from a developer’s studio](docs/portfolio.png)
 
 The name **xtrmr.dev** comes from my GitHub handle, [@extreamer-lynx](https://github.com/extreamer-lynx).
 
@@ -17,8 +17,8 @@ The portfolio opens in **English** and remembers your choice of English or Ukrai
 
 ## Two real-time WebGL scenes
 
-- **At the window** — click the eclipse to reveal the sunset. Move your pointer to shift the aurora, pause the animation or turn on the Web Audio soundtrack.
-- **What I build** — select a discipline to reshape 9,856 particles in 3D. The five forms are generated mathematically and rendered with GLSL shaders.
+- **At the window** — move your pointer to shift the aurora, pause the animation or turn on the Web Audio soundtrack.
+- **What I build** — select a discipline to see a project example and reshape 9,856 particles in 3D. The five forms are generated mathematically and rendered with GLSL shaders.
 
 ![Interactive engineering disciplines and a trefoil knot formed from particles](docs/skills.png)
 

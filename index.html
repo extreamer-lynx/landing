@@ -47,12 +47,6 @@
           <div class="sun"></div>
           <div class="dust"></div>
           <canvas id="sky" aria-hidden="true"></canvas>
-          <button
-            id="eclipse"
-            data-label="eclipse"
-            aria-pressed="true"
-            hidden
-          ></button>
           <button class="art" data-label="pet">
             <span class="bubble" aria-live="polite"></span>
           </button>
@@ -164,17 +158,13 @@
       <section class="wrap block" id="work">
         <h2 data-t="introTitle"></h2>
         <div class="specialties">
-          <div>
+          <div class="choices">
             <div class="discipline">
               <h3>
                 <button aria-controls="detail-0" aria-expanded="true">
                   <small>01</small><span data-t="front"></span>
                 </button>
               </h3>
-              <div id="detail-0">
-                <p data-t="frontText"></p>
-                <small>React · JavaScript</small>
-              </div>
             </div>
             <div class="discipline">
               <h3>
@@ -182,10 +172,6 @@
                   <small>02</small><span data-t="backEnd"></span>
                 </button>
               </h3>
-              <div id="detail-1" hidden>
-                <p data-t="backText"></p>
-                <small>Node.js · NestJS</small>
-              </div>
             </div>
             <div class="discipline">
               <h3>
@@ -193,10 +179,6 @@
                   <small>03</small><span data-t="mobile"></span>
                 </button>
               </h3>
-              <div id="detail-2" hidden>
-                <p data-t="mobileText"></p>
-                <small>Flutter · Dart</small>
-              </div>
             </div>
             <div class="discipline">
               <h3>
@@ -204,10 +186,6 @@
                   <small>04</small><span data-t="agents"></span>
                 </button>
               </h3>
-              <div id="detail-3" hidden>
-                <p data-t="agentsText"></p>
-                <small>OpenAI API · TensorFlow</small>
-              </div>
             </div>
             <div class="discipline">
               <h3>
@@ -215,14 +193,37 @@
                   <small>05</small><span data-t="devices"></span>
                 </button>
               </h3>
-              <div id="detail-4" hidden>
-                <p data-t="devicesText"></p>
-                <small>USB · BLE · QEMU</small>
-              </div>
             </div>
           </div>
           <div class="sculpture" aria-hidden="true">
             <canvas id="cloud"></canvas>
+          </div>
+          <div class="examples" aria-live="polite">
+            <div id="detail-0">
+              <p data-t="frontText"></p>
+              <p data-t="example0"></p>
+              <small>React · JavaScript</small>
+            </div>
+            <div id="detail-1" hidden>
+              <p data-t="backText"></p>
+              <p data-t="example1"></p>
+              <small>Node.js · NestJS</small>
+            </div>
+            <div id="detail-2" hidden>
+              <p data-t="mobileText"></p>
+              <p data-t="example2"></p>
+              <small>Flutter · Dart</small>
+            </div>
+            <div id="detail-3" hidden>
+              <p data-t="agentsText"></p>
+              <p data-t="example3"></p>
+              <small>OpenAI API · TensorFlow</small>
+            </div>
+            <div id="detail-4" hidden>
+              <p data-t="devicesText"></p>
+              <p data-t="example4"></p>
+              <small>USB · BLE · QEMU</small>
+            </div>
           </div>
         </div>
       </section>
@@ -318,7 +319,10 @@
       </section>
     </main>
     <footer class="wrap row">
-      <span>© Vladislav Franchuk · <a href="https://github.com/extreamer-lynx">@extreamer-lynx</a></span><a href="#top" data-t="back"></a>
+      <span
+        >© Vladislav Franchuk ·
+        <a href="https://github.com/extreamer-lynx">@extreamer-lynx</a></span
+      ><a href="#top" data-t="back"></a>
     </footer>
     <dialog aria-labelledby="project-title">
       <form method="dialog"><button data-label="close">×</button></form>
