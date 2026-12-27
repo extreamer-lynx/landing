@@ -9,7 +9,7 @@
     "write": "Let’s talk",
     "apps": "Selected projects",
     "laboratory": "Reverse engineering lab",
-    "emulation": "What does audio software expect to find when it starts up on a mixing console or a guitar processor? I explored that question by working on QEMU emulation for Allen & Heath equipment and the Quad Cortex.",
+    "emulation": "What does a guitar processor need from its hardware before its software can start? I explored that question by working on Quad Cortex emulation in QEMU.",
     "usb": "A guitarist sees a preset on the screen. From the computer’s side, the Quad Cortex is a device sending and receiving USB messages. I wanted to understand that conversation.",
     "keyboard": "Changing a key’s color takes one click in the settings app. I wanted to know what actually travels over USB when you make that click.",
     "scales": "RZTK scales, without the companion app",
@@ -49,7 +49,7 @@
     "screen": "Screen",
     "display": "LED panel demo",
     "merch": "MERCH",
-    "emulationTitle": "Allen & Heath and Quad Cortex",
+    "emulationTitle": "Quad Cortex in QEMU",
     "introTitle": "What I build",
     "front": "Web interfaces",
     "frontText": "I build React interfaces for people working with complex data. I start with the decision someone needs to make, then work out which details belong on the screen and which can wait until the next click.",
@@ -95,9 +95,12 @@
     "keyboardResult": "I traced the exchange between the settings app and the keyboard to identify the commands behind its RGB lighting. Those commands are the starting point for controlling the lights from a custom application.",
     "usbTitle": "Quad Cortex over USB",
     "usbResult": "I looked for repeating patterns in the messages and studied how the processor responds to requests from the computer. My goal was to understand the protocol a custom desktop app would need to use.",
-    "emulationResult": "The challenge was to distinguish what the software could do on a virtual machine from what depended on the original electronics. That distinction helps me decide which parts of a device are worth modeling first.",
+    "emulationResult": "My focus was on startup dependencies. I wanted to distinguish the steps a virtual machine could handle from those that needed a model of the processor’s own electronics.",
     "snakeResult": "Each frame starts as a grid of pixels. A JSON layout maps those pixels to DMX channels, accounting for panel orientation and RGB channel order. I can preview the game in Pygame or send it straight to an Art-Net node.",
-    "buttonResult": "Press Activate to send moving arrows across the panels over Art-Net and aim the light at the merch. Reset ends the cue. Try both controls in the browser demo."
+    "buttonResult": "Press Activate to send moving arrows across the panels over Art-Net and aim the light at the merch. Reset ends the cue. Try both controls in the browser demo.",
+    "dliveIntro": "I built a QEMU test environment to study how the two halves of a dLive mixing system start up. I ran the V2.12 firmware for the control surface and the MixRack separately, then checked which services could communicate.",
+    "dliveSurface": "I modeled the USB exchanges that take place at startup. Linux booted, the software identified the C1500 and the touchscreen process connected to the surface service over TCP. The display remained black.",
+    "dliveRack": "Linux and BusyBox booted, the stage box service started in CDM32 fallback mode and I verified local TCP connectivity. Audio processing and a full Director session remain open work."
   },
   "uk": {
     "projects": "Проєкти",
@@ -109,7 +112,7 @@
     "write": "Зв’язатися",
     "apps": "Вибрані проєкти",
     "laboratory": "Лабораторія реверс-інженерії",
-    "emulation": "Що очікує побачити програма під час запуску на мікшерному пульті чи гітарному процесорі? Досліджував це, працюючи над емуляцією обладнання Allen & Heath і Quad Cortex у QEMU.",
+    "emulation": "Що потрібно гітарному процесору від його апаратної частини, щоб запустити програмне забезпечення? Це питання я досліджував, працюючи над емуляцією Quad Cortex у QEMU.",
     "usb": "Гітарист бачить на екрані пресет. З боку комп’ютера Quad Cortex — це пристрій, який надсилає й отримує USB-повідомлення. Саме цей обмін я взявся дослідити.",
     "keyboard": "Щоб змінити колір клавіші, у програмі налаштувань достатньо одного кліку. Мене зацікавило, що саме в цю мить передається через USB.",
     "scales": "Ваги RZTK без фірмового застосунку",
@@ -149,7 +152,7 @@
     "screen": "Екран",
     "display": "Демо світлодіодних матриць",
     "merch": "МЕРЧ",
-    "emulationTitle": "Allen & Heath і Quad Cortex",
+    "emulationTitle": "Quad Cortex у QEMU",
     "introTitle": "Що я створюю",
     "front": "Вебінтерфейси",
     "frontText": "Розробляю інтерфейси на React для роботи зі складними даними. Спершу з’ясовую, яке рішення має ухвалити користувач. Від цього залежить, що показати одразу, а які деталі відкрити за кліком.",
@@ -195,8 +198,11 @@
     "keyboardResult": "Я дослідив обмін даними між програмою та клавіатурою й визначив команди, які керують RGB-підсвіткою. Це дало мені основу для керування світлом із власного коду.",
     "usbTitle": "Quad Cortex через USB",
     "usbResult": "Я простежив потік даних в обох напрямках, шукав повторювані структури повідомлень і вивчав відповіді процесора. Мета — зрозуміти, як із Quad Cortex могла б спілкуватися окрема програма на комп’ютері.",
-    "emulationResult": "Найскладніше було відокремити те, що може працювати у віртуальній машині, від того, що залежить від електроніки конкретного пристрою. Так можна визначити, які компоненти варто відтворити в емуляторі першими.",
+    "emulationResult": "Я зосередився на залежностях під час запуску. Мета — з’ясувати, які етапи може виконати віртуальна машина, а для яких потрібно окремо змоделювати електроніку процесора.",
     "snakeResult": "Кожен кадр починається із сітки пікселів. Конфігурація в JSON зіставляє їх із каналами DMX з урахуванням орієнтації матриць і порядку кольорів. Гру можна переглянути в Pygame або вивести на обладнання через Art-Net.",
-    "buttonResult": "Натискаєш «Активувати» — через Art-Net на матрицях запускаються стрілки, а прожектор спрямовує світло на мерч. «Скинути» завершує сцену. Обидві кнопки можна випробувати в браузері."
+    "buttonResult": "Натискаєш «Активувати» — через Art-Net на матрицях запускаються стрілки, а прожектор спрямовує світло на мерч. «Скинути» завершує сцену. Обидві кнопки можна випробувати в браузері.",
+    "dliveIntro": "Я створив тестове середовище в QEMU, щоб дослідити запуск двох частин мікшерної системи dLive. Окремо запускав прошивки V2.12 для пульта й MixRack та перевіряв, які сервіси встановлюють зв’язок.",
+    "dliveSurface": "Змоделював обмін даними через USB під час запуску. Linux завантажився, програма розпізнала C1500, а процес сенсорного екрана під’єднався до сервісу пульта через TCP. Сам екран залишився чорним.",
+    "dliveRack": "Завантажилися Linux і BusyBox, а сервіс сценічного блока запустився з резервною конфігурацією CDM32. Я перевірив локальне TCP-з’єднання. Обробку звуку ще не змодельовано, повний сеанс із Director поки не перевірено."
   }
 }

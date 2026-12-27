@@ -804,6 +804,23 @@ dialog p {
   background: var(--panel);
   padding: clamp(22px, 2.6vw, 40px);
 }
+.experiments .dlive {
+  grid-column: 1 / -1;
+}
+.dlive-targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 24px;
+  margin: 24px 0 8px;
+}
+.dlive-targets div {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.dlive-targets h4 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
 #lab small,
 .readout {
   font:
