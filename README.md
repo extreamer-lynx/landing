@@ -31,10 +31,10 @@ When the documentation runs out, I study how a device communicates with its comp
 | Project | What I worked on |
 | --- | --- |
 | [AiFit BLE](https://github.com/extreamer-lynx/ble-aicare-weigth) | Reverse engineered AiCare and built a BLE client that reads RZTK measurements and history without the vendor’s app or cloud service. |
-| Dark Project | Identified the USB commands behind the keyboard’s RGB lighting controls. |
+| [Dark Project RGB](https://github.com/extreamer-lynx/dark-project-one) | Reverse engineered the KD87A lighting protocol and built a native macOS menu bar app. Tested 13 effects on the wired keyboard. |
 | [Allen &amp; Heath dLive](https://github.com/extreamer-lynx/ah-dlive-qemu) | Booted C1500 Surface and MixRack firmware in QEMU, modeled USB startup exchanges and verified local TCP connectivity. |
 | Quad Cortex USB | Analyzed request and response patterns between a computer and a guitar processor. |
-| Quad Cortex in QEMU | Explored how the guitar processor’s startup sequence depends on its hardware. |
+| [Quad Cortex in QEMU](https://github.com/extreamer-lynx/qc-firmware-qemu) | Ran the CorOS 3.1.0 touchscreen UI on virtual ARM hardware and tested preset navigation and encoder gestures. Audio processing and factory effects remain unavailable. |
 | [Art-Net Snake](https://github.com/extreamer-lynx/artnet-snake) | Mapped Python game frames to DMX channels across eight panels, accounting for orientation and RGB channel order. |
 | The Dumb Button | Coordinated moving LED arrows and a Vizi Hex Wash to point a concert audience toward the merch stand. |
 
